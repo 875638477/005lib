@@ -3,6 +3,7 @@
 本目录保存学习笔记、课程索引、可复用方法、源脚本及最终示例。
 
 - [使用规则与方法](EDA.md)
+- [PCB 自动布局与试布线方法、学习板试验](learning/notes/pcb_placement_automation.md)
 - [课程索引](课程索引.md)
 - [学习记录入口](study_records/README.md)
 - [公共库维护索引](library_maintenance/INDEX.md)
