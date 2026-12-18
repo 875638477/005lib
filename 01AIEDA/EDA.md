@@ -1,3 +1,7 @@
+> **开工先读**　[优先规则](优先规则.md)汇总各任务的检查项和来源。PCB 布线先看[成组布线、局部等长与孔间留铜](learning/notes/pcb_grouped_routing_and_local_tuning.md)。
+>
+> 2026-12-18 复核版本为 RC-20261117.1、COMPACT-20261117.1 和 ENDPOINT-20261116.2。GND 使用可见的自身名称。下文旧版标记保留作历史记录，执行前按优先规则末表核对现行检查文件。
+
 > **2026-11-16最高优先补充：电源镜像与紧凑短引线。** 先读[ENDPOINT-20261116.2](learning/notes/capture_endpoint_symbols_standard.md)和[COMPACT-20261116.1](learning/notes/capture_schematic_compactness_standard.md)。GND最大bar靠电路、逐级向外缩短，左右镜像；电源自身Name紧贴符号外侧，不留大空隙。阻容按功能紧凑分组，器件到网络符号只留可读且必要的短引线。零碰撞/网表等价/旧版PASS不能替代bar顺序、Name间距、行列间距和线长核验。两份当前contract与检查器均须执行，缺证据不得pass。
 
 > **2026-11-16端部符号优先规则：[ENDPOINT-20261116.2](learning/notes/capture_endpoint_symbols_standard.md)**，设计前先读[机器contract](learning/notes/capture_endpoint_symbols_contract.json)及[用户正反例](learning/notes/assets/endpoint_symbols_20261116/README.md)。翻页/电源必须保留真实对象自身可见Name，不可隐藏后用线内Alias代替；翻页按实际轮廓朝向电路内侧、Name在外侧。GND按批准原生profile显示完整接地图形，若显示名称则也用自身Name外置；保留合理电源竖支路。颜色、固定旋转值或锚点在线不是合规判据。全部已有接插件（包括未用/预留）未经用户明确许可不得删除。[端部事实检查器](learning/scripts/capture_layout_tools/check_endpoint_symbol_contract.py)要求逐项证据；缺项unknown，不得以RC/PST通过替代端部验收。旧端部规则冲突处以本版为准，R/C独立规则不变。
@@ -331,6 +335,8 @@ Capture 信息模型 | 解释原理图内部的数据结构：库、器件、符
 env 快捷键的 o O 是导出gerber的脚本 可以做参考
 
 ### 封装默认规范（用户指定，2026-10-17）
+
+**PCB 封装与焊盘命名（2026-12-04）**　正式 PCB 封装按封装类型和物理尺寸命名。物料型号写在原理图器件的型号属性中。例如 `LQFP80_10X10_P0D40` 表示 80 脚、10 × 10 mm 本体、0.40 mm 脚距，`EP3D52X2D62` 表示 3.52 × 2.62 mm 裸露焊盘。独立焊盘按形状、尺寸和区分制造定义所需的参数命名。新建前按实际几何查重，相同规格优先复用已有库项。
 
 
 
@@ -1793,4 +1799,5 @@ ECO明确只有R19/R20上拉2.2k→3.3k和J13.7/J13.8的PB8/PB9互换，MCU45/46
 
 
 2026-11-07 强制网络规则：页内网络使用原生 Net Alias，跨页两端使用真实翻页符，禁止文本式 OffPage/Global 代替标签。格式修改后逐针核对分组和网名，新增跨页连接必须同步源页。见 learning/notes/capture_alias_offpage_mandatory.md。
+
 

@@ -1,5 +1,7 @@
 # Cadence 学习库
 
+> **开工先读**　[优先规则](优先规则.md)汇总各任务的检查项和来源。PCB 布线先看[成组布线、局部等长与孔间留铜](learning/notes/pcb_grouped_routing_and_local_tuning.md)。
+
 本目录保存学习笔记、课程索引、可复用方法、源脚本及最终示例。
 
 - [使用规则与方法](EDA.md)
