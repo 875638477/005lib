@@ -5,7 +5,9 @@ description: Resume recorded Cadence 17.2 training, migrate the 01AIEDA learning
 
 # Cadence 17.2 学习与迁移
 
-实际原理图实施先读[布局技能](../cadence-schematic-layout/SKILL.md)与[RC-20261116.2唯一现行阻容规范](../../notes/capture_rc_horizontal_ref_value_layout_spec.md)。本机正式库、横件横字/竖件竖字、引脚线对齐、网格及无干涉逐件执行；本技能不另定方向规则。功能布局参考[拓扑方法](../../notes/capture_topology_preservation_and_grid.md)，不能用“灵活”豁免明确要求。
+> 原理图与 PCB 布局先逐项核对[开工清单与逐位置核对表](../../../优先规则.md#原理图与-pcb-布局开工必读)。GND 必须显示原生自身名称，取消旧版无字例外。
+
+实际原理图实施先读[布局技能](../cadence-schematic-layout/SKILL.md)与[RC-20261117.1唯一现行阻容规范](../../notes/capture_rc_horizontal_ref_value_layout_spec.md)。本机正式库、横件横字/竖件竖字、引脚线对齐、网格及无干涉逐件执行；本技能不另定方向规则。功能布局参考[拓扑方法](../../notes/capture_topology_preservation_and_grid.md)，不能用“灵活”豁免明确要求。
 
 
 先读用户本次指定的学习根目录中的 EDA.md 开头计划和课程索引；未给新位置时从本技能所在路径向上查找同时含 EDA.md 和课程索引.md 的目录。不要假定盘符/用户名/安装路径永远不变。独立复制本技能时，根目录由用户或明确配置提供。

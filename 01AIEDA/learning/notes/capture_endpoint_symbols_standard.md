@@ -1,8 +1,10 @@
 # Capture 翻页符、电源与地端部对象：优先规范
 
-版本：**ENDPOINT-20261116.2**；日期：2026-11-16。适用于本用户原理图中的全部 OffPageConnector、Global 电源与地，以及整理前已有接插件的保留检查。进入设计、重建或显示整理前，先读本规范和[机器 contract](capture_endpoint_symbols_contract.json)。端部对象的 Name、方向与电源支路规则以本版为准，优先于旧笔记中冲突的平接、统一标签或固定偏移表述；R/C仍执行其独立现行规范。
+版本：**ENDPOINT-20261218.1**；日期：2026-12-18。适用于本用户原理图中的全部 OffPageConnector、Global 电源与地，以及整理前已有接插件的保留检查。进入设计、重建或显示整理前，先读本规范和[机器 contract](capture_endpoint_symbols_contract.json)。端部对象的 Name、方向与电源支路规则以本版为准，优先于旧笔记中冲突的平接、统一标签或固定偏移表述；R/C仍执行其独立现行规范。
 
-## 本版追加：GND的bar顺序与电源Name紧贴
+旧版无字豁免已取消，旧 PASS 须重新核对名称可见性。
+
+## 几何检查：GND的bar顺序与电源Name紧贴
 
 用户进一步纠正了三个互相独立的要求：GND方向必须识别bar长度顺序，电源自身Name应紧贴圆圈外缘，同功能阻容应紧凑成组且器件到网络符号的引线适当短。后两项的分组与引线方法另按[简洁排版规范](capture_compact_schematic_layout_method.md)执行；本页端部检查通过不等于分组/行距/引线长度已合规。
 
@@ -39,7 +41,7 @@
 
 1. 页内局部标识用真实 `WireScalar/Alias`；跨页信号用真实可见 `OffPageConnector`，相关页端点齐备；全局电源/地用真实 `Global`。遵守[强制对象与连接规则](capture_alias_offpage_mandatory.md)，保留名称、作用域、电气类型和连接。
 2. OffPage和电源的完整名称必须是**该对象自身有效可见的Name**。实例与库继承的显示属性都要读回。不得关闭Name，再在导线上添加同名Alias、普通文字、悬空Name或透明端口以取得相似外观。原生电气连接相同也不能豁免。
-3. GND必须有真实、完整、可辨的接地图形；常规无文字地符号可沿用经批准原生profile的无文字显示模式，不强迫新增GND文字。若该profile显示GND名称，则必须用该Global自身Name并放在外侧，不用Alias代替。
+3. GND 必须有完整接地图形，外侧显示 Global 自身的 GND。无字模式不通过，不得用 Alias 或普通文字代替。其他地网显示各自真实名称。
 4. 局部Alias的“锚点在线、文字紧邻线上方”只适用于Alias。端部Name按自身原生显示框架定位到外侧，不得把Alias的线内基线规则套给Name。局部名与端部名可以按原拓扑并存，避免重复、误导与干涉；不能因新增标签凭空添加连接圆点，也不能删除真实T结点。
 
 ## 依据实际图形校准方向与文字位置
@@ -73,7 +75,7 @@ GND热点及完整图形从原生profile读取，方向另按本版GNDORDER识�
 
 ## 强制验收与报告边界
 
-使用[端部事实检查器](../scripts/capture_layout_tools/check_endpoint_symbol_contract.py)核对其覆盖的事实：真实对象类型、非空网名、Name有效显隐/自身来源、完整文字边界外置、实际尖头向内、GND实际bar长度顺序、电源圆圈到Name实际gap、原生profile核验声明、完整邻接图面review声明，以及接插件前后位号集合。输入JSON采用[机器contract](capture_endpoint_symbols_contract.json)的字段，顶层包含`objects`、独立枚举的`expected_endpoint_ids`、`connectors_before/after`、最终`native_source`路径及`native_source_sha256`。经批准的无文字地符号需同时提供`is_ground=true`、`native_ground_without_name=true`、`profile_verified=true`，还必须提供`ground_geometry`并通过GNDORDER；电源须提供`power_geometry`及已校准gap_profile并通过POWERGAP。
+使用[端部事实检查器](../scripts/capture_layout_tools/check_endpoint_symbol_contract.py)核对其覆盖的事实：真实对象类型、非空网名、Name有效显隐/自身来源、完整文字边界外置、实际尖头向内、GND实际bar长度顺序、电源圆圈到Name实际gap、原生profile核验声明、完整邻接图面review声明，以及接插件前后位号集合。输入JSON采用[机器contract](capture_endpoint_symbols_contract.json)的字段，顶层包含`objects`、独立枚举的`expected_endpoint_ids`、`connectors_before/after`、最终`native_source`路径及`native_source_sha256`。地符号提供自身可见 Name、完整文字边界及 ground_geometry。旧字段 native_ground_without_name 为 true 时判失败。
 
 **该脚本是有限范围facts checker，不是全量验收器或原生提取器**；它不读取本contract自动执行全部要求，也不能证明提取事实真实、正例确获用户批准、图面覆盖完整、电气等价、实际热点连通、网格、合理拓扑、紧凑分组/短引线或最后一次原生重开。以上项目必须另提供绑定证据，不能以脚本PASS替代。逐项事实至少绑定最终源件/导出身份、页/对象ID、对象种类与原生符号身份、网名、实际热点及末段、Name有效显示模式/归属、profile、完整图形与文字边界、方向、内外侧、网格和完整邻接场景；GND另记录其批准profile是否显示名称、全体bar端点/线宽及独立bar清单，电源另记录实际circle、Name墨迹及原生正例的gap校准几何。接插件还须以原生实例/装配导出清单确认保留，集合包含不能证明实例身份未变。
 

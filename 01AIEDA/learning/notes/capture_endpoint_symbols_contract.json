@@ -1,5 +1,5 @@
 {
-  "version": "ENDPOINT-20261116.2",
+  "version": "ENDPOINT-20261218.1",
   "authority": "capture_endpoint_symbols_standard.md",
   "scope": "All OffPageConnector and Global power/ground objects on every page; all existing connector instances before/after design changes",
   "checker": "../scripts/capture_layout_tools/check_endpoint_symbol_contract.py",
@@ -99,12 +99,7 @@
       "max_x",
       "max_y"
     ],
-    "ground_native_hidden_condition": {
-      "is_ground": true,
-      "native_ground_without_name": true,
-      "profile_verified": true,
-      "does_not_waive_GNDORDER": true
-    },
+    "native_ground_without_name_allowed": false,
     "vectors": "tip_vector from actual transformed contour; circuit_vector from actual owning wire/circuit geometry in same coordinate frame",
     "scene_review_boolean_requires_source_bound_evidence": true,
     "global_role_policy": "Every Global is classified ground or power. Native name GND always forces GNDORDER even if is_ground=false; contradictory roles fail. Unclassified Global cannot pass. Every power Global requires POWERGAP; unsupported non-circle marker remains unknown."
@@ -130,7 +125,7 @@
   "check_definitions": {
     "EPINV": "Every actual endpoint is inventoried exactly once and tied to final native/source identity; omissions/duplicates are not passes",
     "EPTYPE": "Correct real native OffPageConnector/Global kind, name, scope and approved library/symbol identity",
-    "EPNAME": "OffPage/power own effective visible complete Name; no Alias/text substitution; ground follows calibrated native name-display profile",
+    "EPNAME": "OffPage/power own effective visible complete Name; no Alias/text substitution; ground requires visible own Name",
     "EPHOTSPOT": "Transformed real native hotspot connects to the intended owning wire endpoint and net",
     "EPDIR": "Actual transformed OffPage contour points into its circuit; power/ground contour orientation matches approved native profile and local topology",
     "EPOUTSIDE": "Visible own Name is fully outside in the calibrated native display frame; not a line-internal Alias",
@@ -167,7 +162,7 @@
     "full_name_text",
     "name_font_rotation_alignment",
     "transformed_symbol_contour",
-    "actual_text_glyph_bounds_or_native_hidden_ground",
+    "actual_text_glyph_bounds",
     "outside_half_plane",
     "neighbor_scene_coverage",
     "measured_grid",
@@ -196,9 +191,9 @@
       "profile_verified_alone_waives_gap_geometry": false
     },
     "ground_Global": {
-      "own_name_required_visible": "from_approved_native_profile",
+      "own_name_required_visible": true,
       "complete_readable_real_ground_contour_required": true,
-      "native_hidden_name_allowed_only_with_bound_profile_evidence": true,
+      "native_hidden_name_allowed": false,
       "visible_name_must_be_own_name_and_outside": true,
       "actual_bar_order_required": true,
       "bar_count": "Exact independent native inventory, at least two; do not assume three",
@@ -230,11 +225,10 @@
   ],
   "ground_name_policy": {
     "allowed_profile_modes": [
-      "own_name_visible",
-      "native_hidden"
+      "own_name_visible"
     ],
     "missing_profile_mode_status": "unknown",
-    "force_adding_GND_text": false,
+    "require_visible_native_ground_name": true,
     "if_visible": "Own native Global Name; complete text outside; never Alias substitution"
   },
   "connector_retention": {
@@ -370,7 +364,7 @@
       "unknown actual circuit direction",
       "missing native quantization"
     ],
-    "important": "No fixed three-bar assumption. No text ground and profile_verified=true still require this computation."
+    "important": "No fixed three-bar assumption. Visible own Name and GNDORDER are both mandatory."
   },
   "power_geometry_schema": {
     "required_fields": [

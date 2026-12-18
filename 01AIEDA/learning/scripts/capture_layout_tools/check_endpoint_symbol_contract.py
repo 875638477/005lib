@@ -11,7 +11,7 @@ from actual circle ink to the object's own complete Name ink and compares it wit
 native reference geometry and its calibrated upper bound/quantization.
 
 New geometry blocks are ground_geometry / power_geometry; see the matching
-ENDPOINT-20261116.2 contract for their exact fields. Source, native-export and
+ENDPOINT-20261218.1 contract for their exact fields. Source, native-export and
 symbol identities must be bound. Missing geometry/calibration yields UNKNOWN.
 This remains a limited facts checker: it does not extract primitives, establish
 that a reference was user-approved, or certify whole-page/PCB layout.
@@ -22,7 +22,7 @@ import json
 import math
 from pathlib import Path
 
-VERSION = "ENDPOINT-20261116.2"
+VERSION = "ENDPOINT-20261218.1"
 
 
 def number(value):
@@ -215,26 +215,23 @@ def check(data):
         record(obj, "END-NONEMPTY-NAME", None if name is None else
                bool(str(name).strip()), "Native object must retain its actual network name")
         visible = obj.get("name_visible")
-        # A native GND profile may conventionally identify itself by its glyph.
-        no_text_ground = (obj.get("is_ground") is True and
-                          obj.get("native_ground_without_name") is True and
-                          obj.get("profile_verified") is True)
-        if not no_text_ground:
-            record(obj, "END-NAME", visible, "Effective object Name must be visible")
-            source = obj.get("name_source")
-            record(obj, "END-NAME-SOURCE", None if source is None else
-                   source == "object_name", "Alias/comment cannot replace endpoint Name")
-            axis, sign = obj.get("outside_axis"), obj.get("outside_sign")
-            text, symbol = obj.get("text_bounds"), obj.get("symbol_bounds")
-            outside = None
-            if (axis in ("x", "y") and sign in (-1, 1) and
-                    text is not None and symbol is not None and
-                    len(text) == len(symbol) == 4):
-                i = 0 if axis == "x" else 1
-                outside = (text[i] >= symbol[i + 2]) if sign == 1 else (
-                    text[i + 2] <= symbol[i])
-            record(obj, "END-NAME-OUTSIDE", outside,
-                   "Entire Name bounds must be outside the symbol toward free space")
+        if obj.get("native_ground_without_name") is True:
+            visible = False
+        record(obj, "END-NAME", visible, "Effective object Name must be visible")
+        source = obj.get("name_source")
+        record(obj, "END-NAME-SOURCE", None if source is None else
+               source == "object_name", "Alias/comment cannot replace endpoint Name")
+        axis, sign = obj.get("outside_axis"), obj.get("outside_sign")
+        text, symbol = obj.get("text_bounds"), obj.get("symbol_bounds")
+        outside = None
+        if (axis in ("x", "y") and sign in (-1, 1) and
+                text is not None and symbol is not None and
+                len(text) == len(symbol) == 4):
+            i = 0 if axis == "x" else 1
+            outside = (text[i] >= symbol[i + 2]) if sign == 1 else (
+                text[i + 2] <= symbol[i])
+        record(obj, "END-NAME-OUTSIDE", outside,
+               "Entire Name bounds must be outside the symbol toward free space")
         record(obj, "END-PROFILE", obj.get("profile_verified"),
                "Symbol identity, hotspot and transform calibrated against native reference")
         if kind == "Global":
