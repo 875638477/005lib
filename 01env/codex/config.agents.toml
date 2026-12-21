@@ -1,0 +1,5 @@
+# Codex 全局并发设置，合并到用户主目录下的 .codex/config.toml。
+# 已有 [agents] 时只更新 max_threads，保留其他设置。
+# 最多 32 个子智能体，另计 1 个主智能体。分工规则见同目录 AGENTS.md。
+[agents]
+max_threads = 32
