@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 
-VERSION = "RC-20261117.1"
+VERSION = "RC-20270101.1"
 ROLES = {"part reference": "ref", "refdes": "ref", "value": "value", "user_value": "value"}
 FONT_FIELDS = (
     "name", "height", "width", "escapement", "orientation", "weight", "italic",
@@ -160,7 +160,8 @@ def proximity(row, glyphs, displays, pages, profiles):
     on_own_side = bounds[along + 2] <= start_min if low_side else bounds[along] >= start_max
     distance = gap(bounds, axis, hotspots[0][across])
     maximum = limit + grid
-    passed = on_own_side and 0 < distance <= maximum
+    correct_side = bounds[across + 2] < hotspots[0][across]
+    passed = correct_side and on_own_side and 0 < distance <= maximum
     return {
         "status": "PASS" if passed else "FAIL",
         "gap_doc": distance, "max_gap_doc": maximum, "on_own_side": on_own_side,

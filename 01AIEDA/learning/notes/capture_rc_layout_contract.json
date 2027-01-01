@@ -1,5 +1,5 @@
 {
-  "version": "RC-20261117.1",
+  "version": "RC-20270101.1",
   "scope": "All resistor/capacitor schematic instances on every page for this user",
   "authority": "capture_rc_horizontal_ref_value_layout_spec.md",
   "public_library_root": "D:/005lib",
@@ -33,6 +33,8 @@
   "unknown_is_pass": false,
   "flexible_choices": [
     "component horizontal/vertical placement by circuit role",
+    "pin 1 on the left is a default only; select orientation by local connections, preserving physical pin-to-net and pad mapping, polarity and sense connections",
+    "mirrored horizontal parts may place Ref on the right and Value on the left along their respective leads",
     "module arrangement, whitespace and local lead length within all required checks"
   ],
   "release_rule": "All inventoried R/C instances and all five checks require bound evidence AND the independent COMPACT-20261116.1 overlay must pass; missing or unknown blocks compliant completion",
@@ -69,5 +71,29 @@
     "maximum_extra_slack_grids": 1,
     "screenshot_pixel_to_doc_offset_allowed": false,
     "anchor_only_pass_allowed": false
+  },
+  "approved_layout": {
+    "coordinates": "Capture +x right, +y down",
+    "horizontal": {
+      "rotation": 0,
+      "side": "above",
+      "references": [
+        "R433"
+      ]
+    },
+    "vertical": {
+      "rotation": 3,
+      "side": "left",
+      "references": [
+        "C432",
+        "C435"
+      ]
+    },
+    "roles": {
+      "ref": "pin1",
+      "value": "pin2"
+    },
+    "require_full_projection_on_own_lead": true,
+    "keep_direct_wires_and_common_returns": true
   }
 }

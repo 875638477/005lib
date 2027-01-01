@@ -5,7 +5,7 @@ and full scene facts. Missing alignment/scene evidence is UNKNOWN, never PASS.
 """
 from pathlib import Path
 import argparse,hashlib,json,math,collections
-VERSION='RC-20261117.1'
+VERSION='RC-20270101.1'
 CHECKS=('RCLIB','RCAXIS','RCALIGN','RCGRID','RCCLEAR')
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def bound_file(evidence,source_sha):
@@ -33,12 +33,15 @@ def proximity_result(profile,axis,grid,source_sha):
             return 'UNKNOWN',{'proximity_reason':'Missing full glyph bounds, own lead or approved gap: '+role}
         if axis=='horizontal':
             if lead[0][1]!=lead[1][1]:return 'UNKNOWN',{'proximity_reason':'Own lead is not horizontal'}
-            y=lead[0][1];gap=y-bounds[3] if bounds[3]<=y else bounds[1]-y if bounds[1]>=y else -1
+            gap=lead[0][1]-bounds[3];along=0
         elif axis=='vertical':
             if lead[0][0]!=lead[1][0]:return 'UNKNOWN',{'proximity_reason':'Own lead is not vertical'}
-            x=lead[0][0];gap=x-bounds[2] if bounds[2]<=x else bounds[0]-x if bounds[0]>=x else -1
+            gap=lead[0][0]-bounds[2];along=1
         else:return 'UNKNOWN',{'proximity_reason':'Unknown physical component axis'}
-        limit=reference+slack;checks.append(0<=gap<=limit+1e-9);detail[role+'_perpendicular_ink_gap_doc']=gap;detail[role+'_maximum_gap_doc']=limit
+        lo,hi=sorted(point[along] for point in lead)
+        limit=reference+slack
+        checks.append(0<gap<=limit+1e-9 and lo<=bounds[along] and bounds[along+2]<=hi)
+        detail[role+'_perpendicular_ink_gap_doc']=gap;detail[role+'_maximum_gap_doc']=limit
     return ('PASS' if all(checks) else 'FAIL'),detail
 def check_part(p,root,source_sha,policy):
     s={k:'UNKNOWN' for k in CHECKS};why={}
@@ -52,8 +55,8 @@ def check_part(p,root,source_sha,policy):
         else:s['RCLIB']='UNKNOWN'
     axis=p.get('component_axis');texts=p.get('texts',{});pair=[texts.get(k,{}) for k in ['ref','value']]
     if axis in ['horizontal','vertical'] and all(t.get('rotation_quadrants') in [0,1,2,3] for t in pair):
-        target=0 if axis=='horizontal' else 1
-        s['RCAXIS']='PASS' if all(t['rotation_quadrants']%2==target for t in pair) else 'FAIL'
+        target=0 if axis=='horizontal' else 3
+        s['RCAXIS']='PASS' if all(t['rotation_quadrants']==target for t in pair) else 'FAIL'
     profile=p.get('alignment',{})
     if profile.get('bound_native_reference') and bound_file(profile.get('evidence'),source_sha) and all(t.get('anchor') is not None and profile.get(k+'_baseline_line') for k,t in zip(['ref','value'],pair)) and profile.get('allowed_native_rounding_doc') is not None:
         tolerance=profile['allowed_native_rounding_doc'];assert 0<=tolerance<1,'Alignment tolerance must be native quantization, not a clearance search radius'

@@ -1,14 +1,17 @@
+
+> **RC-20270101.1**　横向阻容的位号与完整 Value 分别贴在 1、2 脚引线上方，均横排。竖向均在各自引线左侧，从上向下读。镜像、换向后按实脚重算。对照参考图保留连续实线、直角折线、T 接及共用回线。允许局部旋转，逐页检查全部同类器件、完整字形与逐脚网络。 以学习库 capture_rc_horizontal_ref_value_layout_spec.md 的样例和当前合同为准。
+
 > **开工先读**　[优先规则](优先规则.md)汇总各任务的检查项和来源。PCB 布线先看[成组布线、局部等长与孔间留铜](learning/notes/pcb_grouped_routing_and_local_tuning.md)。
 
 > 原理图与 PCB 布局先逐项核对[开工清单与逐位置核对表](优先规则.md#原理图与-pcb-布局开工必读)。GND 必须显示原生自身名称，取消旧版无字例外。
 >
-> 2026-12-18 复核版本为 RC-20261117.1、COMPACT-20261117.1 和 ENDPOINT-20261218.1。GND 使用可见的自身名称。下文旧版标记保留作历史记录，执行前按优先规则末表核对现行检查文件。
+> 2026-12-18 复核版本为 RC-20270101.1、COMPACT-20261117.1 和 ENDPOINT-20261218.1。GND 使用可见的自身名称。下文旧版标记保留作历史记录，执行前按优先规则末表核对现行检查文件。
 
 > **2026-11-16最高优先补充：电源镜像与紧凑短引线。** 先读[ENDPOINT-20261116.2](learning/notes/capture_endpoint_symbols_standard.md)和[COMPACT-20261116.1](learning/notes/capture_schematic_compactness_standard.md)。GND最大bar靠电路、逐级向外缩短，左右镜像；电源自身Name紧贴符号外侧，不留大空隙。阻容按功能紧凑分组，器件到网络符号只留可读且必要的短引线。零碰撞/网表等价/旧版PASS不能替代bar顺序、Name间距、行列间距和线长核验。两份当前contract与检查器均须执行，缺证据不得pass。
 
 > **2026-11-16端部符号优先规则：[ENDPOINT-20261116.2](learning/notes/capture_endpoint_symbols_standard.md)**，设计前先读[机器contract](learning/notes/capture_endpoint_symbols_contract.json)及[用户正反例](learning/notes/assets/endpoint_symbols_20261116/README.md)。翻页/电源必须保留真实对象自身可见Name，不可隐藏后用线内Alias代替；翻页按实际轮廓朝向电路内侧、Name在外侧。GND按批准原生profile显示完整接地图形，必须显示自身Name并外置；保留合理电源竖支路。颜色、固定旋转值或锚点在线不是合规判据。全部已有接插件（包括未用/预留）未经用户明确许可不得删除。[端部事实检查器](learning/scripts/capture_layout_tools/check_endpoint_symbol_contract.py)要求逐项证据；缺项unknown，不得以RC/PST通过替代端部验收。旧端部规则冲突处以本版为准，R/C独立规则不变。
 
-> **2026-11-16唯一现行阻容规则：[RC-20261116.2](learning/notes/capture_rc_horizontal_ref_value_layout_spec.md)**。全部采用本机正式库；横件Ref/Value都横，竖件两者都竖；沿各自引脚线齐平、落网格、无干涉。功能摆放可灵活，以上要求不可豁免。后文日期较早的方向记录仅为历史，执行统一按此入口和逐件检查器。
+> **2026-11-16唯一现行阻容规则：[RC-20270101.1](learning/notes/capture_rc_horizontal_ref_value_layout_spec.md)**。全部采用本机正式库；横件Ref/Value都横，竖件两者都竖；沿各自引脚线齐平、落网格、无干涉。功能摆放可灵活，以上要求不可豁免。后文日期较早的方向记录仅为历史，执行统一按此入口和逐件检查器。
 
 > **本轮学习重点：可复用的灵活设计判断方法**。先识别电路角色与阅读路径，再选择布局和表达；例图用于说明取舍，不是固定摆法。[后续实施按此流程执行](learning/notes/capture_topology_preservation_and_grid.md#可复用的灵活判断方法)。本机方法和GitHub同步，课程完成状态不变。
 
@@ -16,7 +19,7 @@
 
 > 2026-11-11 新增全页码阻容排列规则：同功能分组，同组本体、位号、完整Value和两侧网名分别成列对齐；紧凑等行距，电容/电阻组间留白，保持短直连接。适用于全部旧页和新页，保留实际脚号及电气；图片不授权加回核心板偏置电阻。见[规则与图片](learning/notes/capture_rc_horizontal_ref_value_layout_spec.md#2026-11-11-新增阻容按功能分组紧凑成行整齐成列所有页码)。
 
-> 2026-11-10 用户确认的阻容默认样式：**横放，实际1脚左/2脚右；位号紧挨1脚侧引线上方，Value紧挨2脚侧引线上方，网名排在两者外侧**。以 R332/R333 的相对布局为参考，换符号重测；见[布局细则与SVG](learning/notes/capture_rc_horizontal_ref_value_layout_spec.md)。本次仅更新方法，不改变课程完成状态。
+> **2026-12-26 补充**　[先从芯片引脚向外安排最小系统](learning/notes/capture_topology_preservation_and_grid.md#以芯片引脚为起点组织最小系统)。R332/R333 的左 1 右 2 仅为横放示例。按接线需要可镜像成左 2 右 1 或改为竖放，位号和完整 Value 随实际引线重新排布，保留逐脚网络。见[阻容细则](learning/notes/capture_rc_horizontal_ref_value_layout_spec.md)。
 
 
 
@@ -28,10 +31,10 @@
 
 # AI 辅助 EDA 设计协作记录
 
-> 2026-11-02 新增[清晰排版与简洁连接方案](learning/notes/capture_compact_schematic_layout_method.md)及[复用技能](learning/skills/cadence-schematic-layout/SKILL.md)：位号左、Value右，与器件同行稍偏上；按实际字形避让网络/引脚，保持短连线，原生重开后分别验收显示和电气。九个01库同步记录见[library_maintenance](library_maintenance/20261102_layout_reuse_and_sync/README.md)。
+> 2026-11-02 新增[清晰排版与简洁连接方案](learning/notes/capture_compact_schematic_layout_method.md)及[复用技能](learning/skills/cadence-schematic-layout/SKILL.md)：图中示例为位号左、Value右，与器件同行稍偏上，镜像时可左右对调；按实际字形避让网络/引脚，保持短连线，原生重开后分别验收显示和电气。九个01库同步记录见[library_maintenance](library_maintenance/20261102_layout_reuse_and_sync/README.md)。
 
 
-> 2026-10-30 阻容排版规范：[水平放置、位号左侧、Value右侧及连接验收](learning/notes/capture_rc_horizontal_ref_value_layout_spec.md)。文字按实际空间避让网络和导线，不统一套用上方两格偏移。
+> 2026-10-30 阻容排版规范：[横置示例与连接验收](learning/notes/capture_rc_horizontal_ref_value_layout_spec.md)。文字按实际空间避让网络和导线，不统一套用上方两格偏移。
 
 
 > 现行库保留规则（2026-10-26）：常规0402/0603/0805等与`_pc`主板专用库并存，不再按_pc替代关系删除通用库。详见[常规与_pc并存规则](learning/notes/common_and_pc_library_retention.md)。
